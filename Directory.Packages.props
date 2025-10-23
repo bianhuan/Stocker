@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <PrismVersion>9.0.271-pre</PrismVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="HandyControl" Version="3.5.1" />
+    <PackageVersion Include="log4net" Version="3.2.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="6.0.32" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="6.0.2" />
+    <PackageVersion Include="MoonSharp" Version="2.0.0" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageVersion Include="Prism.Core" Version="$(PrismVersion)" />
+    <PackageVersion Include="Prism.Wpf" Version="$(PrismVersion)" />
+    <PackageVersion Include="Prism.DryIoc" Version="$(PrismVersion)" />
+    <PackageVersion Include="Prism.Unity" Version="$(PrismVersion)" />
+    <PackageVersion Include="RestSharp" Version="112.1.0" />
+    <PackageVersion Include="Secs4Net" Version="2.4.3" />
+    <PackageVersion Include="Secs4Net.Json" Version="2.4.2" />
+    <PackageVersion Include="Secs4Net.Sml" Version="2.4.3" />
+  </ItemGroup>
+</Project>

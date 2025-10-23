@@ -1,0 +1,9 @@
+﻿################################################################################
+# 此 .gitignore 文件已由 Microsoft(R) Visual Studio 自动创建。
+################################################################################
+
+/ModuleA/obj
+/.vs
+/MainFrame/bin/Debug/net6.0-windows
+/MainFrame/obj
+/ModuleA/bin/x64/Debug/net6.0-windows7.0

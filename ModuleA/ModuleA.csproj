@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>$(PrismTargetFramework)</TargetFramework>
+		<AssemblyName>ModuleA</AssemblyName>
+		<UseWPF>true</UseWPF>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="HandyControl" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+		<PackageReference Include="Prism.Wpf" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\Proj.Common\Proj.Common.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Compile Update="Views\LeftContent.xaml.cs">
+	    <SubType>Code</SubType>
+	  </Compile>
+	</ItemGroup>
+</Project>

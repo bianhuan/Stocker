@@ -1,0 +1,559 @@
+{
+  "StatusVariables": [
+    {
+      "Id": 1,
+      "Name": "CLOCK",
+      "Description": "Equipment Clock",
+      "DataType": "A",
+      "DefaultValue": "2024-01-01T00:00:00"
+    },
+    {
+      "Id": 2,
+      "Name": "CONTROL_STATE",
+      "Description": "Equipment Control State",
+      "DataType": "U1",
+      "DefaultValue": 1
+    },
+    {
+      "Id": 3,
+      "Name": "PREVIOUS_CONTROL_STATE",
+      "Description": "Previous Equipment Control State",
+      "DataType": "U1",
+      "DefaultValue": 0
+    },
+    {
+      "Id": 4,
+      "Name": "EVENTS_ENABLED",
+      "Description": "Events Enabled",
+      "DataType": "BOOLEAN",
+      "DefaultValue": true
+    },
+    {
+      "Id": 5,
+      "Name": "ALARMS_ENABLED",
+      "Description": "Alarms Enabled",
+      "DataType": "BOOLEAN",
+      "DefaultValue": true
+    }
+  ],
+  "DataVariables": [
+    {
+      "Id": 1001,
+      "Name": "RECIPE_NAME",
+      "Description": "Current Recipe Name",
+      "DataType": "A",
+      "DefaultValue": "DEFAULT_RECIPE"
+    },
+    {
+      "Id": 1002,
+      "Name": "LOT_ID",
+      "Description": "Current Lot ID",
+      "DataType": "A",
+      "DefaultValue": "LOT001"
+    },
+    {
+      "Id": 1003,
+      "Name": "WAFER_COUNT",
+      "Description": "Wafer Count in Lot",
+      "DataType": "U4",
+      "DefaultValue": 25
+    },
+    {
+      "Id": 1004,
+      "Name": "PROCESS_TIME",
+      "Description": "Process Time in Seconds",
+      "DataType": "U4",
+      "DefaultValue": 3600
+    },
+    {
+      "Id": 1005,
+      "Name": "TEMPERATURE",
+      "Description": "Chamber Temperature",
+      "DataType": "F4",
+      "DefaultValue": 25.5
+    }
+  ],
+  "Reports": [
+    {
+      "Id": 1,
+      "Name": "EQUIPMENT_STATUS_REPORT",
+      "Description": "EqpName",
+      "VariableIds": [ 62 ]
+    },
+    {
+      "Id": 2,
+      "Name": "SYSTEM_STATUS_REPORT",
+      "Description": "EqpName,TransferCommand,CarrierLoc,ResultCode",
+      "VariableIds": [ 62, 74, 56, 69 ]
+    },
+    {
+      "Id": 3,
+      "Name": "PROCESS_RECIPE_REPORT",
+      "Description": "EqpName,TransferCommand,CarrierLoc",
+      "VariableIds": [ 62, 74, 56 ]
+    },
+    {
+      "Id": 4,
+      "Name": "PROCESS_WAFER_REPORT",
+      "Description": "EqpName,TransferCommand",
+      "VariableIds": [ 62, 74 ]
+    },
+    {
+      "Id": 5,
+      "Name": "PROCESS_TEMPERATURE_REPORT",
+      "Description": "EqpName,CarrierID,CarrierLoc,CarrierZoneName",
+      "VariableIds": [ 62, 54, 56, 90 ]
+    },
+    {
+      "Id": 6,
+      "Name": "PROCESS_TIMING_REPORT",
+      "Description": "EqpName,CarrierID,CarrierLoc",
+      "VariableIds": [ 62, 54, 56 ]
+    },
+    {
+      "Id": 7,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "EqpName,CarrierID,CarrierLoc,Dest",
+      "VariableIds": [ 62, 54, 56, 60 ]
+    },
+    {
+      "Id": 8,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "EqpName,CarrierID,CarrierLoc",
+      "VariableIds": [ 62, 54, 56 ]
+    },
+    {
+      "Id": 9,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "EqpName,CarrierID,CarrierLoc,PortType",
+      "VariableIds": [ 62, 54, 56, 66 ]
+    },
+    {
+      "Id": 10,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "EqpName,CarrierID,ZoneData",
+      "VariableIds": [ 62, 54, 77 ]
+    },
+    {
+      "Id": 11,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "EqpName,CommandID,StockerCraneID",
+      "VariableIds": [ 62, 58, 88 ]
+    },
+    {
+      "Id": 12,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "EqpName,CarrierID,CarrierLoc,IDReadStatus",
+      "VariableIds": [ 62, 54, 56, 65 ]
+    },
+    {
+      "Id": 14,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "CommandID,CommandType,CarrierID,Source,Dest,Priority",
+      "VariableIds": [ 62, 80, 54, 70, 60, 67 ]
+    },
+    {
+      "Id": 15,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "TransferCommand,ErrorID,StockerUnitInfo,RecoveryOptions,AlarmID",
+      "VariableIds": [ 74, 63, 72, 68, 1 ]
+    },
+    {
+      "Id": 19,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "EqpName,PortID",
+      "VariableIds": [ 62, 115 ]
+    },
+    {
+      "Id": 21,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "EqpName,AlarmID,AlarmText,StockerUnitID",
+      "VariableIds": [ 62, 1, 212, 71 ]
+    },
+    {
+      "Id": 23,
+      "Name": "PROCESS_ENVIRONMENT_REPORT",
+      "Description": "ZoneName,ZoneCapacity,ZoneTotalSize,DisabledLocations",
+      "VariableIds": [ 76, 78, 377, 376 ]
+    }
+
+  ],
+  "Events": [
+    {
+      "Id": 1,
+      "Name": "Event_1",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 2,
+      "Name": "Event_2",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 3,
+      "Name": "Event_3",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 10,
+      "Name": "Event_10",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 11,
+      "Name": "Event_11",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 51,
+      "Name": "Event_51",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 15 ]
+    },
+    {
+      "Id": 52,
+      "Name": "Event_52",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 15 ]
+    },
+    {
+      "Id": 53,
+      "Name": "Event_53",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 54,
+      "Name": "Event_54",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 55,
+      "Name": "Event_55",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 56,
+      "Name": "Event_56",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 57,
+      "Name": "Event_57",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 1 ]
+    },
+    {
+      "Id": 101,
+      "Name": "Event_101",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 3 ]
+    },
+    {
+      "Id": 102,
+      "Name": "Event_102",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 4 ]
+    },
+    {
+      "Id": 103,
+      "Name": "Event_103",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 4 ]
+    },
+    {
+      "Id": 104,
+      "Name": "Event_104",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 3 ]
+    },
+    {
+      "Id": 105,
+      "Name": "Event_105",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 4 ]
+    },
+    {
+      "Id": 106,
+      "Name": "Event_106",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 4 ]
+    },
+    {
+      "Id": 107,
+      "Name": "Event_107",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 2 ]
+    },
+    {
+      "Id": 108,
+      "Name": "Event_108",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 4 ]
+    },
+    {
+      "Id": 109,
+      "Name": "Event_109",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 2 ]
+    },
+    {
+      "Id": 110,
+      "Name": "Event_110",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 4 ]
+    },
+    {
+      "Id": 151,
+      "Name": "Event_151",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 5 ]
+    },
+    {
+      "Id": 152,
+      "Name": "Event_152",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 5 ]
+    },
+    {
+      "Id": 153,
+      "Name": "Event_153",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 6 ]
+    },
+    {
+      "Id": 154,
+      "Name": "Event_154",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 7 ]
+    },
+    {
+      "Id": 155,
+      "Name": "Event_155",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 5 ]
+    },
+    {
+      "Id": 156,
+      "Name": "Event_156",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 7 ]
+    },
+    {
+      "Id": 157,
+      "Name": "Event_157",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 8 ]
+    },
+    {
+      "Id": 158,
+      "Name": "Event_158",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 5 ]
+    },
+    {
+      "Id": 159,
+      "Name": "Event_159",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 9 ]
+    },
+    {
+      "Id": 160,
+      "Name": "Event_160",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 10 ]
+    },
+    {
+      "Id": 201,
+      "Name": "Event_201",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 11 ]
+    },
+    {
+      "Id": 202,
+      "Name": "Event_202",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 11 ]
+    },
+    {
+      "Id": 251,
+      "Name": "Event_251",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 12 ]
+    },
+    {
+      "Id": 252,
+      "Name": "Event_252",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 13 ]
+    },
+    {
+      "Id": 253,
+      "Name": "Event_253",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 12 ]
+    },
+    {
+      "Id": 254,
+      "Name": "Event_254",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 14 ]
+    },
+    {
+      "Id": 260,
+      "Name": "Event_260",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 19 ]
+    },
+    {
+      "Id": 261,
+      "Name": "Event_261",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 19 ]
+    },
+    {
+      "Id": 503,
+      "Name": "Event_503",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 21 ]
+    },
+    {
+      "Id": 504,
+      "Name": "Event_504",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 21 ]
+    },
+    {
+      "Id": 625,
+      "Name": "Event_625",
+      "Description": "",
+      "IsEnabled": true,
+      "ReportIds": [ 23 ]
+    }
+  ],
+  "Alarms": [
+    {
+      "Id": 1001,
+      "Name": "TEMPERATURE_HIGH",
+      "Description": "Chamber temperature too high",
+      "Text": "Temperature exceeded maximum limit",
+      "IsEnabled": true
+    },
+    {
+      "Id": 1002,
+      "Name": "PRESSURE_LOW",
+      "Description": "Chamber pressure too low",
+      "Text": "Pressure below minimum threshold",
+      "IsEnabled": true
+    },
+    {
+      "Id": 1003,
+      "Name": "VACUUM_LOSS",
+      "Description": "Vacuum system failure",
+      "Text": "Vacuum system malfunction detected",
+      "IsEnabled": true
+    },
+    {
+      "Id": 1004,
+      "Name": "DOOR_OPEN",
+      "Description": "Chamber door is open",
+      "Text": "Chamber door opened during process",
+      "IsEnabled": true
+    },
+    {
+      "Id": 1005,
+      "Name": "POWER_FAILURE",
+      "Description": "Power supply failure",
+      "Text": "Main power supply interrupted",
+      "IsEnabled": true
+    }
+  ],
+  "EquipmentConstants": [
+    {
+      "Id": 1,
+      "Name": "MAX_TEMPERATURE",
+      "Description": "Maximum allowed temperature",
+      "DataType": "F4",
+      "DefaultValue": 100.0,
+      "MinValue": 0.0,
+      "MaxValue": 200.0
+    },
+    {
+      "Id": 2,
+      "Name": "MIN_PRESSURE",
+      "Description": "Minimum required pressure",
+      "DataType": "F4",
+      "DefaultValue": 1.0,
+      "MinValue": 0.1,
+      "MaxValue": 10.0
+    },
+    {
+      "Id": 3,
+      "Name": "PROCESS_TIMEOUT",
+      "Description": "Process timeout in seconds",
+      "DataType": "U4",
+      "DefaultValue": 7200,
+      "MinValue": 60,
+      "MaxValue": 86400
+    },
+    {
+      "Id": 4,
+      "Name": "MAX_WAFER_COUNT",
+      "Description": "Maximum wafers per lot",
+      "DataType": "U4",
+      "DefaultValue": 25,
+      "MinValue": 1,
+      "MaxValue": 50
+    }
+  ]
+}
